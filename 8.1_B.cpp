@@ -19,47 +19,50 @@ int main() {
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
 
-    ifstream file("8_1_B.txt", ios::in);
-
+    // ввод
+    ifstream fin("8_1_B.txt", ios::in);
     Military* soldier = new Military[5];
     int k = 0;
     while (k < 5) {
         for(int i = 0; i < 5; i++) {
-            file >> soldier[i].last_name >> soldier[i].first_name >> soldier[i].patronymic;
+            fin >> soldier[i].last_name >> soldier[i].first_name >> soldier[i].patronymic;
             for (int j = 0; j < 8; j++) {
-                file >> soldier[i].address[j];
+                fin >> soldier[i].address[j];
             }
-            file >> soldier[i].nationality;
+            fin >> soldier[i].nationality;
             for (int j = 0; j < 3; j++) {
-                file >> soldier[i].b_date[j];
+                fin >> soldier[i].b_date[j];
             }
-            file >> soldier[i].position >> soldier[i].rank;
+            fin >> soldier[i].position >> soldier[i].rank;
         }
         k++;
     }
-    file.close();
+    fin.close();
 
+    // вывод
+    ofstream fout("output.txt", ios::out | ios::trunc);
     for(int i = 0; i < 5; i++) {
         if (soldier[i].rank == "лейтенант") {
-            cout << "Фамилия: " << soldier[i].last_name << endl;
-            cout << "Имя: " << soldier[i].first_name << endl;
-            cout << "Отчество: " << soldier[i].patronymic << endl;
-            cout << "Адрес: ";
+            fout << "Фамилия: " << soldier[i].last_name << endl;
+            fout << "Имя: " << soldier[i].first_name << endl;
+            fout << "Отчество: " << soldier[i].patronymic << endl;
+            fout << "Адрес: ";
             for (int j = 0; j < 8; j++) {
-                cout << soldier[i].address[j] << " ";
+                fout << soldier[i].address[j] << " ";
             }
-            cout << endl;
-            cout << "Национальность: " << soldier[i].nationality << endl;
-            cout << "Дата рождения: ";
+            fout << endl;
+            fout << "Национальность: " << soldier[i].nationality << endl;
+            fout << "Дата рождения: ";
             for (int j = 0; j < 3; j++) {
-                cout << soldier[i].b_date[j] << " ";
+                fout << soldier[i].b_date[j] << " ";
             }
-            cout << endl;
-            cout << "Должность: " << soldier[i].position << endl;
-            cout << "Звание: " << soldier[i].rank << endl;
-            cout << endl;
+            fout << endl;
+            fout << "Должность: " << soldier[i].position << endl;
+            fout << "Звание: " << soldier[i].rank << endl;
+            fout << endl;
         }
     }
+    fout.close();
 
     return 0;
 }
