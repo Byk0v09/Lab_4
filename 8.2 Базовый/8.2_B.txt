@@ -1,0 +1,3 @@
+OfficePC 2.8 8 256 TN 21 45000
+GamingRig 4.5 32 1 VA 32 120000
+HomeMini 2.0 4 128 LED 19 25000
